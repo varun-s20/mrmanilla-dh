@@ -1,0 +1,59 @@
+/* One-page A4 fact sheet. Page background lives on .fs-page (not body) so it can't leak into
+   other pages that stay mounted after client navigation. */
+.fs-page{background:#e9e4da;min-height:100vh;display:flow-root}
+.sheet{width:210mm;min-height:297mm;margin:24px auto;background:#fff;padding:12mm 13mm;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5mm}
+.fs-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold);padding-bottom:4mm}
+.fs-top .logo img{width:40px}
+.fs-tag{font-size:.6rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+/* Fixed row tracks: with auto rows the photos' natural height stretched the hero past 95mm and the
+   price strip covered it (a bug in the original static page). */
+.fs-hero{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:95mm;gap:3mm;height:95mm}
+.fs-hero > img{height:95mm}
+.fs-hero--solo{grid-template-columns:1fr}
+.fs-hero img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.fs-hero .stack{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:3mm;min-height:0}
+.fs-hero .stack figure{margin:0;position:relative;min-height:0}
+.fs-hero figcaption{position:absolute;left:4px;bottom:4px;background:rgba(11,29,58,.85);color:#fff;font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:99px}
+.fs h1{font-size:2.2rem;margin:0;font-weight:500}
+.fs-addr{color:var(--muted);font-weight:600;margin:1mm 0 0}
+.fs-cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.fs table{width:100%;border-collapse:collapse;font-size:.82rem}
+.fs td{padding:1.6mm 0;border-bottom:1px solid var(--line)}
+.fs td:last-child{text-align:right;font-weight:700}
+.fs h2{font-family:var(--body);font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 2mm}
+.fs ul{margin:0;padding-left:4mm;font-size:.82rem}
+.fs li{margin-bottom:1mm}
+.fs-price{display:flex;flex-wrap:wrap;gap:4mm 8mm;background:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:3mm 4mm}
+.fs-price small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fs-price b{font-family:var(--display);font-size:1.25rem;color:var(--navy)}
+.fs-pitch{flex-basis:100%;margin:0;padding-top:2mm;border-top:1px solid var(--line);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:pre-wrap}
+.fs-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.fs-strip img{aspect-ratio:4/3;object-fit:cover;border-radius:4px;width:100%}
+.fs-contact{margin-top:auto;background:var(--navy);color:#fff;border-radius:8px;padding:4mm 5mm;display:flex;justify-content:space-between;align-items:center;gap:4mm}
+.fs-contact b{font-size:1.05rem}
+.fs-contact small{color:#b9c4d8;display:block;font-size:.7rem}
+.fs-note{font-size:.62rem;color:var(--muted);line-height:1.4}
+.fs-bar{max-width:210mm;margin:20px auto 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 10px}
+@page{size:A4;margin:0}
+@media print{.fs-page{background:#fff;min-height:0}.sheet{margin:0;box-shadow:none;width:auto;min-height:auto;height:297mm}.fs-bar{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Print-only tightening so the sheet fits on one A4 page (the screen view is unchanged). */
+@media print{
+  .sheet{padding:9mm 12mm;gap:3mm}
+  .fs h1{font-size:1.9rem}
+  .fs-hero{height:64mm;grid-template-rows:64mm}
+  .fs-hero > img{height:64mm}
+  .fs td{padding:1.2mm 0}
+  .fs-strip img{aspect-ratio:16/9}
+}
+/* Phones only. `screen` matters: an A4 page is ~794px wide, so without it this rule also fired
+   when printing and broke the PDF (one column, hero photo covering the details table, 2 pages). */
+@media screen and (max-width:820px){
+  .sheet{width:auto;margin:12px;padding:16px}
+  .fs-cols,.fs-hero{grid-template-columns:1fr}
+  .fs-hero{height:auto;grid-template-rows:none}
+  .fs-hero > img{height:auto;aspect-ratio:4/3}
+  .fs-hero .stack{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .fs-hero .stack img{height:auto;aspect-ratio:4/3}
+}
+/* The site reserves 64px under the body for the mobile contact bar; keep the sheet's backdrop behind it. */
+@media screen and (max-width:640px){.fs-page{margin-bottom:-64px;padding-bottom:64px}}
