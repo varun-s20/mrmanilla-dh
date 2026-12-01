@@ -1,0 +1,6 @@
+# Only the website (filnest-web/) belongs in this repo. Everything else in this folder stays
+# local: client chat exports (PDFs), original photo folders, WhatsApp images and the old
+# static prototype (manila/).
+/*
+!/.gitignore
+!/filnest-web/
